@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<!-- Full robot used for simulation and MoveIt:
+     your URDF (armstand_description) + world link + TCP frame + ros2_control for Gazebo -->
+<robot name="armstand" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="sim_gazebo" default="true"/>
+  <xacro:arg name="controllers_file" default="$(find armstand_bringup)/config/ros2_controllers.yaml"/>
+
+  <!-- The arm itself (links, joints, meshes) -->
+  <xacro:include filename="$(find armstand_description)/urdf/armstand_moveit_config.urdf.xacro"/>
+
+  <!-- Fix the stand to the ground -->
+  <link name="world"/>
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Tool Center Point: between the fingertips, where the object is held.
+       Its -Z axis is the approach direction (gripper points down at zero pose). -->
+  <link name="tcp"/>
+  <joint name="tcp_joint" type="fixed">
+    <parent link="j7_link"/>
+    <child link="tcp"/>
+    <origin xyz="0 -0.034 -0.192" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ros2_control: Gazebo hardware (or mock hardware for RViz only) -->
+  <ros2_control name="ArmstandSystem" type="system">
+    <hardware>
+      <xacro:if value="$(arg sim_gazebo)">
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      </xacro:if>
+      <xacro:unless value="$(arg sim_gazebo)">
+        <plugin>mock_components/GenericSystem</plugin>
+      </xacro:unless>
+    </hardware>
+
+    <xacro:macro name="pos_joint" params="name">
+      <joint name="${name}">
+        <command_interface name="position"/>
+        <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+    </xacro:macro>
+
+    <xacro:pos_joint name="joint1"/>
+    <xacro:pos_joint name="joint2"/>
+    <xacro:pos_joint name="joint3"/>
+    <xacro:pos_joint name="joint4"/>
+    <xacro:pos_joint name="joint5"/>
+    <xacro:pos_joint name="joint6"/>
+    <xacro:pos_joint name="joint7"/>
+    <xacro:pos_joint name="joint8"/>
+
+    <!-- Fingers follow joint8 through the <mimic> tags in the URDF -->
+    <joint name="gripper_L_joint">
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="gripper_R_joint">
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <xacro:if value="$(arg sim_gazebo)">
+    <gazebo>
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(arg controllers_file)</parameters>
+      </plugin>
+    </gazebo>
+
+    <!-- High friction on the fingers so they can hold the cube -->
+    <gazebo reference="gripper_L">
+      <mu1>2.0</mu1>
+      <mu2>2.0</mu2>
+    </gazebo>
+    <gazebo reference="gripper_R">
+      <mu1>2.0</mu1>
+      <mu2>2.0</mu2>
+    </gazebo>
+  </xacro:if>
+</robot>

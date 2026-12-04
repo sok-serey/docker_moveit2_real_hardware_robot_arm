@@ -1,0 +1,14 @@
+# Keep Linux line endings for files used inside the container,
+# even when the repo is cloned on Windows.
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+
+# Binary files
+*.STL binary
+*.stl binary
+*.png binary
+*.gif binary
+*.mp4 binary
+*.zip binary
+*.npz binary

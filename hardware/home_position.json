@@ -1,0 +1,62 @@
+{
+  "joints": {
+    "joint1": {
+      "can_id": 1,
+      "model": "DM4310",
+      "position_rad": -1.56081,
+      "zero_was_set": false,
+      "recorded_at": "2026-12-04T09:44:35"
+    },
+    "joint2": {
+      "can_id": 2,
+      "model": "DM4310",
+      "position_rad": -1.59094,
+      "zero_was_set": false,
+      "recorded_at": "2026-12-04T09:44:35"
+    },
+    "joint3": {
+      "can_id": 3,
+      "model": "DM4310",
+      "position_rad": -1.63252,
+      "zero_was_set": false,
+      "recorded_at": "2026-12-04T09:44:35"
+    },
+    "joint4": {
+      "can_id": 4,
+      "model": "DM4310",
+      "position_rad": -0.01507,
+      "zero_was_set": false,
+      "recorded_at": "2026-12-04T09:44:35"
+    },
+    "joint5": {
+      "can_id": 5,
+      "model": "DM4310",
+      "position_rad": 0.12264,
+      "zero_was_set": false,
+      "recorded_at": "2026-12-04T09:44:35"
+    },
+    "joint6": {
+      "can_id": 6,
+      "model": "DM4310",
+      "position_rad": -0.00095,
+      "zero_was_set": false,
+      "recorded_at": "2026-12-04T09:44:35"
+    },
+    "joint7": {
+      "can_id": 7,
+      "model": "DM4310",
+      "position_rad": -1.03742,
+      "zero_was_set": false,
+      "recorded_at": "2026-12-04T09:44:35"
+    },
+    "joint8": {
+      "can_id": 8,
+      "model": "DM4310",
+      "position_rad": 0.10128,
+      "zero_was_set": false,
+      "recorded_at": "2026-12-04T09:44:35"
+    }
+  },
+  "description": "Home pose: arm hanging down, gripper open (URDF joints all 0).",
+  "recorded_at": "2026-12-04T09:44:35"
+}

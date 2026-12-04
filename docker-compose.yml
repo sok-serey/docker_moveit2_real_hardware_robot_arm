@@ -1,0 +1,23 @@
+services:
+  robotarm:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: moveit2_robotarm:jazzy
+    container_name: robotarm
+    # Browser desktop. Bound to localhost only (the VNC has no password).
+    ports:
+      - "127.0.0.1:6080:6080"
+    volumes:
+      # Your ROS packages (URDF, meshes, MoveIt config, pick & place code).
+      # Edit on your PC, build/run inside the container.
+      - ./src:/home/ubuntu/ws/src
+    environment:
+      - VNC_RESOLUTION=1600x900
+      - LIBGL_ALWAYS_SOFTWARE=1
+    # Lets ROS reach hardware/moveit_bridge.py running on the host PC (real arm).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    shm_size: "1gb"
+    stdin_open: true
+    tty: true
