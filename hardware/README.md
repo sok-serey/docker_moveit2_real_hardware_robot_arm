@@ -4,6 +4,10 @@ Python tools for the real arm. The arm uses Damiao (DM) motors on one CAN bus,
 connected to the PC with a candleLight USB-to-CAN adapter. `dm_motor/` is copied from
 [damiao-motor-python](https://github.com/sok-serey/damiao-motor-python).
 
+<p align="center">
+<img src="../docs/media/real_arm.gif" alt="The real 7-DOF arm with Damiao motors moving from home to the ready pose and back, driven by MoveIt 2" width="280"/>
+</p>
+
 ```bash
 cd hardware
 pip install -r requirements.txt

@@ -12,9 +12,9 @@
 [![Docker build](https://github.com/sok-serey/docker_moveit2_real_hardware_robot_arm/actions/workflows/docker-build.yml/badge.svg)](https://github.com/sok-serey/docker_moveit2_real_hardware_robot_arm/actions/workflows/docker-build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-<img src="docs/media/moveit_home_ready.gif" alt="MoveIt 2 plans and executes the arm from home to the ready pose and back to home in RViz" width="300"/>
+<img src="docs/media/sim_to_real.gif" alt="Left: MoveIt 2 moves the arm from home to ready and back in RViz. Right: the real 7-DOF arm with Damiao motors follows the same motion" width="540"/>
 
-*MoveIt 2 plans and executes **home → ready → home**. The real arm follows the same motion through the hardware bridge.*
+*MoveIt 2 plans and executes **home → ready → home** in RViz (left), and the real arm follows the same motion through the hardware bridge (right; footage sped up 2×).*
 
 </div>
 
@@ -111,7 +111,11 @@ Gripper: *Planning Group* `gripper`, *Goal State* `open` / `close`.
 **Speed:** raise *Velocity / Accel. Scaling* in RViz step by step (0.1 → 0.3 → 0.5). Above 0.5 also
 raise the bridge's cap: `python moveit_bridge.py --max-speed 2.0`.
 
-<!-- Real hardware video: add docs/media/real_arm.mp4 or a GIF here. -->
+<p align="center">
+<img src="docs/media/real_arm.gif" alt="The real 7-DOF arm with Damiao motors moving from home to the ready pose and back, driven by MoveIt 2" width="300"/>
+</p>
+
+<p align="center"><em>The real arm running home → ready → home from MoveIt 2 (sped up 2×). <a href="video/video_2026-12-04_12-04-21.mp4">Full-speed video</a>.</em></p>
 
 ## Simulation only
 
